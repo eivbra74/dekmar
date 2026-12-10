@@ -4,11 +4,12 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://www.dekmar.no',
+  site: 'https://dekmar.no',
   integrations: [
     sitemap({
-      // KS-modulen er intern (noindex) – hold den ute av sitemap
-      filter: (page) => !page.includes('/ks/'),
+      // KS-modulen og portalen er interne, og takkesidene er bare kvitteringer.
+      // Alle er noindex – hold dem ute av sitemap.
+      filter: (page) => !/\/(ks|portal|takk)\//.test(page),
     }),
   ],
   build: {

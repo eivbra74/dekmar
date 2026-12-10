@@ -1,0 +1,154 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CTA from '../CTA.astro';
+import { site } from '../../data/site';
+import { services } from '../../data/services';
+import { formatDate, type Article } from '../../data/articles';
+
+interface Props {
+  article: Article;
+}
+const { article } = Astro.props;
+
+const related = services.filter((s) => article.services?.includes(s.slug));
+const abs = (href: string) => new URL(href, site.url).href;
+const pageUrl = abs(`/blogg/${article.slug}/`);
+const business = { '@id': `${site.url}/#dekmar` };
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.title,
+    description: article.description,
+    inLanguage: 'nb',
+    datePublished: article.date,
+    dateModified: article.updated ?? article.date,
+    ...(article.image && { image: abs(article.image) }),
+    author: { '@type': 'Organization', name: site.name, url: `${site.url}/` },
+    publisher: business,
+    mainEntityOfPage: pageUrl,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Forside', item: abs('/') },
+      { '@type': 'ListItem', position: 2, name: 'Blogg', item: abs('/blogg/') },
+      { '@type': 'ListItem', position: 3, name: article.title, item: pageUrl },
+    ],
+  },
+];
+---
+
+<Layout
+  lang="nb"
+  title={article.seoTitle ?? article.title}
+  description={article.description}
+  image={article.image}
+  ogType="article"
+  jsonLd={jsonLd}
+  nbOnly
+>
+  <section class="article-hero">
+    <div class="container narrow">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href="/blogg/">Blogg</a> <span aria-hidden="true">/</span> {article.title}
+      </nav>
+      <h1>{article.title}</h1>
+      <p class="lead">{article.description}</p>
+      <p class="article-date">
+        <time datetime={article.date}>{formatDate(article.date)}</time>
+        {article.updated && <> · oppdatert <time datetime={article.updated}>{formatDate(article.updated)}</time></>}
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <article class="container narrow article-body">
+      {article.image && <img class="article-image" src={article.image} alt={article.imageAlt ?? ''} />}
+      {article.body.map((block) => (
+        <div class="block">
+          {block.heading && <h2>{block.heading}</h2>}
+          {block.paragraphs?.map((p) => <p>{p}</p>)}
+          {block.list && <ul>{block.list.map((li) => <li>{li}</li>)}</ul>}
+          {block.after?.map((p) => <p>{p}</p>)}
+        </div>
+      ))}
+
+      {related.length > 0 && (
+        <div class="block">
+          <h2>Les mer om</h2>
+          <ul>
+            {related.map((s) => <li><a href={`/tjenester/${s.slug}/`}>{s.title.nb}</a></li>)}
+          </ul>
+        </div>
+      )}
+
+      {article.sources && (
+        <div class="sources">
+          <h2>Kilder</h2>
+          <ul>
+            {article.sources.map((s) => <li><a href={s.url}>{s.label}</a></li>)}
+          </ul>
+        </div>
+      )}
+    </article>
+  </section>
+
+  <CTA lang="nb" />
+</Layout>
+
+<style>
+  .narrow {
+    max-width: 760px;
+  }
+  .article-hero {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    padding-block: clamp(44px, 7vw, 76px);
+  }
+  .crumbs {
+    font-size: 0.9rem;
+    font-family: var(--font-head);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+  .article-hero .lead {
+    margin-bottom: 12px;
+  }
+  .article-date {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 0;
+  }
+  .article-body {
+    font-size: 1.05rem;
+  }
+  .article-image {
+    width: 100%;
+    border-radius: var(--radius);
+    margin-bottom: 28px;
+  }
+  .block + .block {
+    margin-top: 8px;
+  }
+  .block h2 {
+    margin-top: 0.6em;
+  }
+  .article-body ul {
+    margin: 0 0 1.1em;
+    padding-left: 1.2em;
+  }
+  .article-body li + li {
+    margin-top: 0.4em;
+  }
+  .sources {
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 0.92rem;
+  }
+  .sources h2 {
+    font-size: 1.05rem;
+  }
+</style>

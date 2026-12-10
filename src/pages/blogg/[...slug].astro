@@ -1,0 +1,17 @@
+---
+import BlogIndex from '../../components/pages/BlogIndex.astro';
+import BlogArticle from '../../components/pages/BlogArticle.astro';
+import { articles, type Article } from '../../data/articles';
+
+// Ingen artikler = ingen bloggsider, heller ikke en tom oversikt.
+export function getStaticPaths() {
+  if (articles.length === 0) return [];
+  return [
+    { params: { slug: undefined }, props: { article: undefined as Article | undefined } },
+    ...articles.map((article) => ({ params: { slug: article.slug }, props: { article } })),
+  ];
+}
+
+const { article } = Astro.props;
+---
+{article ? <BlogArticle article={article} /> : <BlogIndex />}

@@ -1,6 +1,7 @@
 ---
 import { site } from '../data/site';
 import { services } from '../data/services';
+import { articles } from '../data/articles';
 import { useTranslations, localizePath, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -35,6 +36,7 @@ const topServices = services.slice(0, 7);
       <h4>{t('footer.shortcuts')}</h4>
       <ul>
         <li><a href={L('/referanser/')}>{t('nav.references')}</a></li>
+        {lang === 'nb' && articles.length > 0 && <li><a href="/blogg/">Blogg</a></li>}
         <li><a href={L('/samarbeidspartnere/')}>{t('nav.partners')}</a></li>
         <li><a href={L('/om-oss/')}>{t('nav.about')}</a></li>
         <li><a href={L('/kontakt/')}>{t('nav.contact')}</a></li>

@@ -1,0 +1,75 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../PageHero.astro';
+import CTA from '../CTA.astro';
+import { sortedArticles, formatDate } from '../../data/articles';
+
+const intro = 'Svar på det huseiere, borettslag og sameier lurer på når taket lekker, eldes eller skal byttes.';
+---
+
+<Layout lang="nb" title="Blogg: råd om tak" description={intro} nbOnly>
+  <PageHero eyebrow="Blogg" title="Råd om tak" intro={intro} />
+  <section class="section">
+    <div class="container blog-list">
+      {sortedArticles.map((a) => (
+        <article class="blog-item">
+          {a.image && <img src={a.image} alt="" loading="lazy" decoding="async" />}
+          <div>
+            <p class="blog-date"><time datetime={a.date}>{formatDate(a.date)}</time></p>
+            <h2><a href={`/blogg/${a.slug}/`}>{a.title}</a></h2>
+            <p>{a.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <CTA lang="nb" />
+</Layout>
+
+<style>
+  .blog-list {
+    max-width: 860px;
+    display: grid;
+    gap: 36px;
+  }
+  .blog-item {
+    display: grid;
+    gap: 18px;
+    align-items: start;
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--line);
+  }
+  .blog-item:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .blog-item img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+  .blog-item h2 {
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+  }
+  .blog-item h2 a {
+    color: var(--ink);
+  }
+  .blog-item h2 a:hover {
+    color: var(--brand);
+  }
+  .blog-item p {
+    margin-bottom: 0;
+  }
+  .blog-date {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  @media (min-width: 700px) {
+    .blog-item:has(img) {
+      grid-template-columns: 240px 1fr;
+      gap: 28px;
+    }
+  }
+</style>

@@ -1,13 +1,18 @@
 import type { Lang } from '../i18n/ui';
 
 type L<T> = { nb: T; en: T };
-export type ServiceBlock = { heading?: string; paragraphs: string[] };
+/** Rekkefølge på siden: heading, paragraphs, list, after */
+export type ServiceBlock = { heading?: string; paragraphs?: string[]; list?: string[]; after?: string[] };
 
 export type Service = {
   slug: string;
   title: L<string>;
   /** Kort ingress – brukes i kort, meny og meta-beskrivelse */
   intro: L<string>;
+  /** Tittel i Google, uten « – Dekmar AS». Standard: title */
+  seoTitle?: L<string>;
+  /** Tekst under tittelen i Google, helst under 155 tegn. Standard: intro */
+  seoDescription?: L<string>;
   /** Bilde i /public/images/services/… (valgfritt) */
   image?: string;
   /** Brødtekst */
@@ -23,6 +28,7 @@ export const services: Service[] = [
   {
     slug: 'taktekking',
     title: { nb: 'Taktekking', en: 'Roofing' },
+    seoTitle: { nb: 'Taktekking i Oslo', en: 'Roofing in Oslo' },
     intro: {
       nb: 'Takentreprenør med egne fast ansatte håndverkere. Vi leverer høy kvalitet og komplette løsninger der alt er inkludert.',
       en: 'A roofing contractor with our own permanently employed craftsmen. We deliver high quality and complete solutions with everything included.',
@@ -66,8 +72,9 @@ export const services: Service[] = [
   {
     slug: 'takrenner',
     title: { nb: 'Takrenner', en: 'Gutters' },
+    seoTitle: { nb: 'Takrenner i Oslo: stål, kobber og sink', en: 'Gutters in Oslo: steel, copper and zinc' },
     intro: {
-      nb: 'Takrenner i god kvalitet som avleder regnvann effektivt og hindrer fukt­skader – i stål, kobber eller sink.',
+      nb: 'Takrenner i god kvalitet som avleder regnvann effektivt og hindrer fuktskader – i stål, kobber eller sink.',
       en: 'High-quality gutters that drain rainwater efficiently and prevent moisture damage – in steel, copper or zinc.',
     },
     image: '/images/services/blikkenslager.jpg',
@@ -117,6 +124,7 @@ export const services: Service[] = [
   {
     slug: 'omlegging-av-tak',
     title: { nb: 'Omlegging av tak', en: 'Re-roofing' },
+    seoTitle: { nb: 'Omlegging av tak i Oslo', en: 'Re-roofing in Oslo' },
     intro: {
       nb: 'Taket er husets «hatt». Vi hjelper deg hele veien – fra start til ferdig tak – og tilbyr gratis befaring i Oslo og Viken.',
       en: "The roof is the house's hat. We help you all the way – from start to finished roof – and offer a free inspection in Oslo and Viken.",
@@ -170,6 +178,7 @@ export const services: Service[] = [
   {
     slug: 'blikkenslager',
     title: { nb: 'Blikkenslager', en: 'Sheet metal work' },
+    seoTitle: { nb: 'Blikkenslager i Oslo', en: 'Sheet metal work in Oslo' },
     intro: {
       nb: 'Vi utfører alle blikkenslageroppdrag i egen regi med egne fast ansatte håndverkere – beslag og detaljer i kobber, sink, stål og aluminium.',
       en: 'We carry out all sheet metal work in-house with our own permanently employed craftsmen – flashings and details in copper, zinc, steel and aluminium.',
@@ -221,6 +230,7 @@ export const services: Service[] = [
   {
     slug: 'flate-tak',
     title: { nb: 'Flate tak', en: 'Flat roofs' },
+    seoTitle: { nb: 'Flate tak i Oslo', en: 'Flat roofs in Oslo' },
     intro: {
       nb: 'Komplette løsninger for flate tak – fall- og isolasjonsløsninger, SINTEF-godkjent sveisemembran, sluk og smarte varmesystemer. Vi leverer også torv- og sedumtak.',
       en: 'Complete solutions for flat roofs – fall and insulation systems, SINTEF-approved welded membrane, drains and smart heating systems. We also supply turf and sedum roofs.',
@@ -394,6 +404,7 @@ export const services: Service[] = [
   {
     slug: 'skratak',
     title: { nb: 'Skråtak', en: 'Pitched roofs' },
+    seoTitle: { nb: 'Skråtak i Oslo', en: 'Pitched roofs in Oslo' },
     intro: {
       nb: 'Komplette løsninger for skråtak – takstein, takpanner og alt av tilbehør tilpasset og dimensjonert for ditt tak.',
       en: 'Complete solutions for pitched roofs – tiles, pantiles and all accessories tailored and dimensioned for your roof.',
@@ -458,6 +469,7 @@ export const services: Service[] = [
   {
     slug: 'pipebeslag-hetter',
     title: { nb: 'Pipebeslag / hetter', en: 'Chimney flashing / caps' },
+    seoTitle: { nb: 'Pipebeslag og pipehatter i Oslo', en: 'Chimney flashing and caps in Oslo' },
     intro: {
       nb: 'Pipebeslag, luftehatter og andre beslag produsert i eget blikkenslagerverksted – med montering og oppfølging fra bestilling til ferdig resultat.',
       en: 'Chimney flashing, vent caps and other flashings made in our own sheet metal workshop – with installation and follow-up from order to finished result.',

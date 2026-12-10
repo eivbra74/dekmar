@@ -2,12 +2,17 @@ import type { Lang } from '../i18n/ui';
 
 export const site = {
   name: 'Dekmar AS',
-  url: 'https://www.dekmar.no',
+  url: 'https://dekmar.no',
   email: 'post@dekmar.no',
   area: 'Oslo og Viken',
   tagline: {
     nb: 'Din taktekker og blikkenslager',
     en: 'Your roofer and sheet metal worker',
+  },
+  /** Tittelen på forsiden i Google */
+  homeTitle: {
+    nb: 'Taktekker og blikkenslager i Oslo',
+    en: 'Roofing contractor in Oslo, Norway',
   },
   description: {
     nb: 'Dekmar AS er en takentreprenør og blikkenslager i Oslo og Viken. Vi leverer komplette takløsninger med fast pris til avtalt tid – taktekking, omlegging, flate tak, blikkenslagerarbeid og mer.',
